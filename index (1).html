@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shreya S. Shirol — Computer Science &amp; Data Science Engineer</title>
+<meta name="description" content="Portfolio of Shreya S. Shirol — Computer Science &amp; Data Science engineer. Education, achievements, leadership, and projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Entrance gate: a book that opens on click, carrying the music with it -->
+<div class="entrance-gate" id="entrance-gate" role="dialog" aria-modal="true" aria-label="Enter the portfolio">
+  <div class="gate-book">
+    <div class="gate-cover gate-cover-left">
+      <div class="gate-face">
+        <span class="gate-crest" aria-hidden="true"><svg><use href="#orn-crest"/></svg></span>
+      </div>
+    </div>
+    <div class="gate-cover gate-cover-right">
+      <div class="gate-face">
+        <p class="gate-title">Herein begin the chronicles of</p>
+        <p class="gate-name">Shreya S. Shirol</p>
+        <p class="gate-sub">Computer Science &amp; Data Science Engineer</p>
+        <button class="gate-enter" id="gate-enter" type="button">Enter &amp; Begin the Music</button>
+        <p class="gate-note">&#9835; "Love Story" — Indila, plays as the pages turn</p>
+        <button class="gate-skip" id="gate-skip" type="button">or enter without sound</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="parchment-ground" aria-hidden="true"></div>
+
+<!-- Ornament library — reused throughout via <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="orn-corner" viewBox="0 0 32 32">
+      <path d="M2 30 V10 Q2 2 10 2 H30" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M2 22 Q10 22 10 14" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="2" cy="30" r="1.6" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="orn-fleuron" viewBox="0 0 24 24">
+      <path d="M12 3 C12 9 9 12 3 12 C9 12 12 15 12 21 C12 15 15 12 21 12 C15 12 12 9 12 3 Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="orn-quill" viewBox="0 0 40 40">
+      <path d="M8 32 C8 32 20 30 27 21 C33 13 33 7 33 7 C33 7 27 8 20 15 C13 22 10 28 8 32 Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M8 32 L4 36" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M13 27 C16 24 19 20 24 16" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M4 36 C 10 34 6 30 4 36" fill="none" stroke="currentColor" stroke-width="1"/>
+    </symbol>
+
+    <symbol id="orn-laurel" viewBox="0 0 44 40">
+      <path d="M22 4 C14 10 10 20 14 32" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M22 4 C30 10 34 20 30 32" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M15 10 L10 8 M14 15 L8 14 M15 20 L9 20 M16 25 L11 27 M18 29 L14 32" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M29 10 L34 8 M30 15 L36 14 M29 20 L35 20 M28 25 L33 27 M26 29 L30 32" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M14 32 C18 36 26 36 30 32" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </symbol>
+
+    <symbol id="orn-crest" viewBox="0 0 40 40">
+      <path d="M20 4 L34 9 V19 C34 28 28 34 20 37 C12 34 6 28 6 19 V9 Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M20 12 L23 18 L29 18 L24 22 L26 28 L20 24 L14 28 L16 22 L11 18 L17 18 Z" fill="none" stroke="currentColor" stroke-width="0.9"/>
+    </symbol>
+
+    <symbol id="orn-compass" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M20 5 L23 20 L20 35 L17 20 Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M5 20 L20 17 L35 20 L20 23 Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="orn-lyre" viewBox="0 0 40 40">
+      <path d="M10 34 C6 24 8 10 14 5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M30 34 C34 24 32 10 26 5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M10 34 H30" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M14 32 V10 M18 32 V8 M22 32 V8 M26 32 V10" fill="none" stroke="currentColor" stroke-width="0.9"/>
+    </symbol>
+
+    <symbol id="orn-seal" viewBox="0 0 40 40">
+      <circle cx="20" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <path d="M20 8 L22 13 L27 13 L23 16.5 L24.5 21.5 L20 18.5 L15.5 21.5 L17 16.5 L13 13 L18 13 Z" fill="none" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M12 25 L9 37 L20 32 L31 37 L28 25" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </symbol>
+
+    <symbol id="orn-ring" viewBox="0 0 148 148">
+      <circle cx="74" cy="74" r="72" fill="none" stroke="currentColor" stroke-width="0.6" stroke-dasharray="2 4" opacity="0.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- Colophon -->
+<header class="title-block">
+  <div class="tb-row">
+    <span class="tb-label">Scribed by</span>
+    <span class="tb-value">Shreya S. Shirol</span>
+  </div>
+  <div class="tb-row">
+    <span class="tb-label">Discipline</span>
+    <span class="tb-value">Computer Science &amp; Data Science</span>
+  </div>
+  <div class="tb-row">
+    <span class="tb-label">Revised</span>
+    <span class="tb-value" id="rev-date"></span>
+  </div>
+</header>
+
+<nav class="site-nav" aria-label="Section navigation">
+  <a href="#education">I. Education</a><span class="nav-fleuron" aria-hidden="true">❦</span>
+  <a href="#achievements">II. Achievements</a><span class="nav-fleuron" aria-hidden="true">❦</span>
+  <a href="#leadership">III. Leadership</a><span class="nav-fleuron" aria-hidden="true">❦</span>
+  <a href="#projects">IV. Projects</a><span class="nav-fleuron" aria-hidden="true">❦</span>
+  <a href="#skills">V. Skills</a><span class="nav-fleuron" aria-hidden="true">❦</span>
+  <a href="#contact">VI. Contact</a>
+</nav>
+
+<main>
+
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <p class="eyebrow">A Portrait &amp; Chronicle of Works</p>
+      <h1>Shreya S. Shirol</h1>
+      <p class="hero-role">Computer Science Engineer <span class="dot">✦</span> Data Science, Systems &amp; Embedded Intelligence</p>
+      <p class="hero-summary">
+        Here doth dwell the works of one who bends silicon and circuit alike to her will —
+        a builder of predictors and prototypes, from confidence-gated schedulers that
+        outwit the cold start, to sun-fed machines that keep a mine from drowning.
+        What follows speaks plainer than any letter could.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">View the works</a>
+        <a class="btn btn-outline" href="/resume.pdf" download>Download résumé</a>
+      </div>
+      <ul class="hero-links">
+        <li><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/shreya-s-shirol" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="tel:+919061363621">+91 90613 63621</a></li>
+      </ul>
+    </div>
+    <div class="hero-medallion" aria-hidden="true">
+      <svg class="ring-outer"><use href="#orn-ring"/></svg>
+      <span class="initial">S</span>
+    </div>
+  </section>
+
+  <section class="fig-section" id="education">
+    <h2><span class="fig-icon"><svg><use href="#orn-quill"/></svg></span>Education <span class="fig-num">Chapter I</span></h2>
+    <p class="fig-kicker">Wherein the foundations of the craft were laid, at hall and school alike.</p>
+    <div class="schematic-list">
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">July 2024 – April 2028</span></div>
+        <h3>B.Tech, Computer Science — Data Science</h3>
+        <p class="card-sub">Vellore Institute of Technology, Chennai</p>
+        <p class="card-detail">CGPA: 8.58. Coursework: Data Structures, OOPS, Operating Systems, Machine Learning, DBMS, Computer Networks, MPMC, Energy Harvesting.</p>
+      </article>
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">2016 – 2021</span></div>
+        <h3>ICSE, Class X</h3>
+        <p class="card-sub">Parivarthan Elite English Medium School, Dharwad</p>
+        <p class="card-detail">Graduated with 97%.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="fig-section" id="achievements">
+    <h2><span class="fig-icon"><svg><use href="#orn-laurel"/></svg></span>Achievements <span class="fig-num">Chapter II</span></h2>
+    <p class="fig-kicker">Wherein her labours were crowned before her peers.</p>
+    <div class="schematic-list">
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">VIT Chennai</span></div>
+        <h3>Winner — Glitchcon</h3>
+        <p class="card-detail">Took first place at Glitchcon, the largest hackathon held at VIT Chennai.</p>
+      </article>
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">Techno VIT 2025</span></div>
+        <h3>Winner — Tech Heist</h3>
+        <p class="card-detail">Won Tech Heist, conducted as part of Techno VIT 2025.</p>
+      </article>
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">Rivera</span></div>
+        <h3>1st Place — Nukkad Natak</h3>
+        <p class="card-detail">Won first place in the Nukkad Natak (street play) competition at Rivera.</p>
+      </article>
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">Mood Indigo</span></div>
+        <h3>Top 5 — Nukkad Natak</h3>
+        <p class="card-detail">Placed among the top 5 Nukkad Natak (street play) teams at Mood Indigo.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="fig-section" id="leadership">
+    <h2><span class="fig-icon"><svg><use href="#orn-crest"/></svg></span>Leadership <span class="fig-num">Chapter III</span></h2>
+    <p class="fig-kicker">Wherein she led not by title alone, but by deed.</p>
+    <div class="schematic-list">
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">April 2025 – Present</span></div>
+        <h3>Vice President, ACM-W Chapter</h3>
+        <p class="card-sub">VIT Chennai</p>
+        <p class="card-detail">Leads the ACM Women's Chapter, organizing tech events and mentoring peers to foster an inclusive environment in computing.</p>
+      </article>
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">February 2025 – Present</span></div>
+        <h3>Spearheading Lead &amp; Finance Lead, ECDS</h3>
+        <p class="card-sub">VIT Chennai</p>
+        <p class="card-detail">Organized three flagship hackathons and led finance and strategy efforts to grow the data-science community's engagement and technical participation.</p>
+      </article>
+
+      <article class="schematic-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="card-meta"><span class="meta-mono">February 2025 – Present</span></div>
+        <h3>Member Secretary, Student Council</h3>
+        <p class="card-sub">VIT Chennai</p>
+        <p class="card-detail">Served as Member Secretary of the Student Council, helping organize three flagship hackathons and expand outreach and technical participation.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="fig-section" id="projects">
+    <h2><span class="fig-icon"><svg><use href="#orn-compass"/></svg></span>Projects <span class="fig-num">Chapter IV</span></h2>
+    <p class="fig-kicker">Wherein instruments and systems were conceived, built, and set loose upon the world.</p>
+    <div class="project-grid">
+
+      <article class="project-card project-featured">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. I — Featured</div>
+        <h3>ConfidentKeep</h3>
+        <p class="card-detail">A confidence-gated keep-alive scheduler for serverless functions. Rather than one fixed timeout for every function, it pairs an LSTM-based invocation predictor with a per-function confidence score drawn from the model's own track record — trusting the prediction when confidence is high, and quietly falling back to a safer EWMA baseline when it isn't.</p>
+        <ul class="project-bullets">
+          <li>Trace-driven simulation benchmarked against fixed-timeout, EWMA, and confidence-gated policies on real Azure Functions Trace 2019 data.</li>
+          <li>Built to answer one focused question: does knowing how much to trust a prediction — not just having one — meaningfully cut cold starts for the hardest, long-tail functions?</li>
+        </ul>
+        <ul class="stack-tags"><li>Python</li><li>LSTM</li><li>Trace Simulation</li><li>Serverless Systems</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/confidentkeep" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. II</div>
+        <h3>Solar-Powered Mining Dewatering Machine</h3>
+        <p class="card-detail">A solar-powered dewatering system for mining operations, designed around optimized PV sizing and Total Dynamic Head calculations.</p>
+        <ul class="project-bullets">
+          <li>Projected a 45% OPEX reduction via MATLAB/Simulink modeling.</li>
+          <li>Estimated 15 tons/year CO₂ savings vs. diesel, using BLDC motors and MPPT solar control.</li>
+          <li>Reached 98% operational uptime during peak solar hours.</li>
+        </ul>
+        <ul class="stack-tags"><li>Python</li><li>IoT</li><li>MATLAB</li><li>OpenMP</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/solar-dewatering" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. III</div>
+        <h3>Optical Communication for Underwater Messaging</h3>
+        <p class="card-detail">A light-based communication system for underwater environments, built for settings where RF communication fails. Implemented LED and photodiode encoding/decoding to minimize signal loss under low-visibility conditions, and analyzed optical attenuation to optimize message accuracy across varying depths and light intensities.</p>
+        <ul class="stack-tags"><li>Embedded Systems</li><li>Arduino</li><li>Sensors</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/underwater-optical-comms" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. IV</div>
+        <h3>Adaptive Cruise Control System</h3>
+        <p class="card-detail">A cruise-control prototype using real-time distance sensing and closed-loop control to regulate vehicle speed under dynamic traffic conditions. Modeled control behavior and safety thresholds to maintain optimal inter-vehicle distance, validated through simulated acceleration and deceleration across varying obstacle distances.</p>
+        <ul class="stack-tags"><li>Control Systems</li><li>Arduino</li><li>MATLAB</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/adaptive-cruise-control" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. V</div>
+        <h3>Full-Stack Secure Healthcare Portal</h3>
+        <p class="card-detail">A secure healthcare portal inspired by ABHA/APAR, built with HIPAA-compliant, zero-knowledge data protection using AES-256-GCM, PBKDF2, and attribute-based encryption. Automated clinical note generation and simplification with Gemini 2.5 Flash and Google Search grounding, alongside a 60 FPS interactive Three.js visualization and zero-knowledge-proof identity layer.</p>
+        <ul class="stack-tags"><li>JavaScript</li><li>Three.js</li><li>Encryption</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/secure-health-portal" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. VI</div>
+        <h3>Stock Market Data Cruncher</h3>
+        <p class="card-detail">A high-performance stock market data cruncher in C++ using OpenMP, built for real-time SMA, RSI, and MACD computation over large tick datasets.</p>
+        <ul class="project-bullets">
+          <li>70% throughput improvement and 4× faster execution across 10M+ record datasets.</li>
+          <li>Parses financial CSV data at 500 MB/s via multi-threaded I/O.</li>
+          <li>Powers vectorized trend analysis across 5,000+ tickers on a multi-core backend.</li>
+        </ul>
+        <ul class="stack-tags"><li>C++</li><li>OpenMP</li><li>HPC</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/stock-data-cruncher" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. VII</div>
+        <h3>Fleet Trip Data Analysis &amp; Fare Prediction</h3>
+        <p class="card-detail">An end-to-end data science pipeline in Python (Pandas, scikit-learn) analyzing [X00K] real-world fleet and trip records — audit, engineer, model, compare, and explain — to surface operational patterns hidden in the raw data, including [a specific non-obvious finding, e.g. a measurable "stop-start penalty" reducing per-mile efficiency on short, frequent trips].</p>
+        <ul class="project-bullets">
+          <li>Dedicated data-quality auditing stage (missing values, outliers, inconsistent timestamps) before any modeling begins.</li>
+          <li>Derived features from raw timestamps rather than feeding raw fields directly into the model.</li>
+          <li>Benchmarked a baseline linear regression against a Random Forest (R²: [X], MAE: [X]) to test whether the added complexity earned its keep.</li>
+          <li>Used Random Forest feature importance to explain which variables actually drive the prediction.</li>
+        </ul>
+        <ul class="stack-tags"><li>Python</li><li>Pandas</li><li>scikit-learn</li><li>Random Forest</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/fleet-trip-fare-prediction" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. VIII</div>
+        <h3>Fleet SQL Analytics</h3>
+        <p class="card-detail">A normalized relational database simulating real fleet operations — vehicles, drivers, trips, and maintenance events — paired with 15+ analytical SQL queries built to answer the questions a fleet manager would actually ask.</p>
+        <ul class="project-bullets">
+          <li>Queries span joins across all four tables, window functions (running totals, rankings, lead/lag time-gap analysis), and CTEs for above-average filtering.</li>
+          <li>Surfaces which vehicles cost the most to maintain, how maintenance frequency scales with age, and which drivers or routes are outliers.</li>
+        </ul>
+        <ul class="stack-tags"><li>SQL</li><li>Database Design</li><li>Window Functions</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/fleet-sql-analytics" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <span class="card-corner tl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner tr"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner bl"><svg><use href="#orn-corner"/></svg></span>
+        <span class="card-corner br"><svg><use href="#orn-corner"/></svg></span>
+        <div class="project-index">Work No. IX</div>
+        <h3>Limit Order Book Matching Engine</h3>
+        <p class="card-detail">A high-performance, price-time priority matching engine in C++20 supporting limit, market, IOC, and FOK orders, partial fills, cancellations, and modifications, with FIFO execution enforced at each price level.</p>
+        <ul class="project-bullets">
+          <li>Optimized around cache-friendly data structures and an object pool to minimize allocation overhead.</li>
+          <li>Throughput and latency benchmarked against synthetic workloads using Google Benchmark.</li>
+          <li>Correctness backed by a comprehensive Google Test suite, with automated builds via CMake, Docker, and GitHub Actions.</li>
+        </ul>
+        <ul class="stack-tags"><li>C++20</li><li>Google Benchmark</li><li>CMake</li><li>Docker</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/yourusername/limit-order-book-engine" target="_blank" rel="noopener">Code →</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="fig-section" id="skills">
+    <h2><span class="fig-icon"><svg><use href="#orn-lyre"/></svg></span>Skills <span class="fig-num">Chapter V</span></h2>
+    <p class="fig-kicker">Wherein the tools and tongues of her trade are numbered.</p>
+    <div class="skills-strip">
+      <div class="skill-group">
+        <span class="meta-mono">Languages</span>
+        <p>Python, C++, Java, C, SQL, MATLAB (basics)</p>
+      </div>
+      <div class="skill-group">
+        <span class="meta-mono">Tools</span>
+        <p>Arduino IDE, Basic Circuit Design, VS Code, GitHub/Git</p>
+      </div>
+      <div class="skill-group">
+        <span class="meta-mono">Course Work</span>
+        <p>Data Structures, MPMC, OOPS, Operating Systems, Machine Learning, Energy Harvesting, DBMS, Computer Networks</p>
+      </div>
+      <div class="skill-group">
+        <span class="meta-mono">Soft Skills</span>
+        <p>Communication, Diplomacy, Public Speaking, Leadership, Problem Solving, Teamwork</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fig-section contact-section" id="contact">
+    <h2><span class="fig-icon"><svg><use href="#orn-seal"/></svg></span>Contact <span class="fig-num">Chapter VI</span></h2>
+    <p class="card-detail">Wherein the reader is bid to write, and not delay. Open to roles, collaborations, and problems worth solving.</p>
+    <ul class="hero-links">
+      <li><a href="tel:+919061363621">+91 90613 63621</a></li>
+      <li><a href="https://linkedin.com/in/shreya-s-shirol" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> Shreya S. Shirol · Set by hand, in the old manner</span>
+  <span>Folio 1 of 1</span>
+</footer>
+
+<!-- Music player: appears once the gate is opened -->
+<div class="music-player" id="music-player" hidden>
+  <div class="music-frame">
+    <p class="music-caption">❦ Love Story — Indila ❦</p>
+    <div class="music-embed" id="music-embed"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
